@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal pembelajaran BengawanUV - pilih materi Day 1, Day 2, Day 3, dan seterusnya.">
+  <title>BengawanUV Learning Portal</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #111a2e;
+      --card: #16233d;
+      --card-hover: #1c2d4f;
+      --text: #e8edf7;
+      --muted: #a9b4cc;
+      --line: #26385f;
+      --accent: #5cc8ff;
+      --accent2: #7ee787;
+      --accent3: #ffd43b;
+      --shadow: 0 14px 40px rgba(0,0,0,.28);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(92,200,255,.18), transparent 60%),
+        radial-gradient(900px 450px at 90% 0%, rgba(126,231,135,.12), transparent 55%),
+        var(--bg);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(92,200,255,.12), rgba(126,231,135,.08));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+    .hero p { margin: 0; color: var(--muted); font-size: 1.05rem; max-width: 760px; line-height: 1.7; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .stat {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .section-title { font-size: 1.35rem; margin: 0 0 18px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), transparent 40%), var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #3a5d96; background: var(--card-hover); }
+    .day-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .day-tag .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(92,200,255,.15); }
+    .day-tag.day2 { color: var(--accent2); }
+    .day-tag.day2 .dot { background: var(--accent2); box-shadow: 0 0 0 4px rgba(126,231,135,.15); }
+    .card h2 { margin: 0 0 10px; font-size: 1.55rem; }
+    .card p { margin: 0 0 18px; color: var(--muted); line-height: 1.7; }
+    .topics { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; }
+    .topics li {
+      color: #cfd8eb;
+      font-size: .93rem;
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .topics li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: .55em;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(92,200,255,.8);
+    }
+    .day2-card .topics li::before { background: rgba(126,231,135,.85); }
+    .day3 { color: var(--accent3); }
+    .day3 .dot { background: var(--accent3); box-shadow: 0 0 0 4px rgba(255,212,59,.15); }
+    .day3-card .topics li::before { background: rgba(255,212,59,.85); }
+    .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      transition: filter .15s ease, transform .15s ease;
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #081220; }
+    .day2-card .btn-primary { background: var(--accent2); }
+    .day3-card .btn-primary { background: var(--accent3); }
+    .btn-secondary {
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .footer {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.7;
+    }
+    .footer code {
+      background: rgba(255,255,255,.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #dbe7ff;
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 28px 14px 40px; }
+      .hero { padding: 28px 20px; }
+      .card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">BengawanUV Learning Materials</div>
+      <h1>Portal Pembelajaran</h1>
+      <p>Pilih materi pembelajaran berdasarkan Day. Setiap Day berisi materi Markdown per bab dan versi web statis interaktif yang bisa dibuka langsung di browser.</p>
+      <div class="stats">
+        <span class="stat">📚 3 Day tersedia</span>
+        <span class="stat">🌿 Rencana: 1 repo, 1 branch per Day</span>
+        <span class="stat">⚡ Static web</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">Pilih Materi</h2>
+    <section class="grid" aria-label="Daftar materi Day">
+      <article class="card">
+        <div class="day-tag"><span class="dot"></span>DAY 1</div>
+        <h2>Git &amp; GitHub CLI</h2>
+        <p>Dasar version control, workflow Git, kolaborasi GitHub, dan penggunaan GitHub CLI untuk pekerjaan sehari-hari.</p>
+        <ul class="topics">
+          <li>Pengenalan Git, instalasi, dan konfigurasi</li>
+          <li>Dasar Git: add, commit, log, diff, branch, merge</li>
+          <li>Remote repository, GitHub workflow, Pull Request</li>
+          <li>GitHub CLI (<code>gh</code>) dan cheatsheet</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="Day1/web/index.html">Buka Materi Day 1 →</a>
+          <a class="btn btn-secondary" href="Day1/README.md">Lihat README</a>
+        </div>
+      </article>
+
+      <article class="card day2-card">
+        <div class="day-tag day2"><span class="dot"></span>DAY 2</div>
+        <h2>Python Dasar</h2>
+        <p>Fondasi Python dari sintaks dasar sampai struktur data, fungsi, stack/queue, dan program modular.</p>
+        <ul class="topics">
+          <li>Sintaks, variabel, tipe data, operator, string</li>
+          <li>Struktur data, percabangan, dan perulangan</li>
+          <li>Fungsi/prosedur, stack &amp; queue</li>
+          <li>Program modular: modul, import, package</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="Day2/web/index.html">Buka Materi Day 2 →</a>
+          <a class="btn btn-secondary" href="Day2/README.md">Lihat README</a>
+        </div>
+      </article>
+
+      <article class="card day3-card">
+        <div class="day-tag day3"><span class="dot"></span>DAY 3</div>
+        <h2>Image Processing &amp; Object Detection</h2>
+        <p>Belajar membaca frame, segmentasi warna dengan OpenCV, deteksi contour, keputusan berbasis posisi, dan YOLO melalui webcam.</p>
+        <ul class="topics">
+          <li>Kamera, frame, koordinat, dan ruang warna HSV</li>
+          <li>Mask, blur, erode/dilate, contour, dan ROI</li>
+          <li>Pipeline deteksi bola dan jarak piksel vs nyata</li>
+          <li>YOLO webcam, kamera blur, akurasi, dan format model</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="Day3/web/index.html">Buka Materi Day 3 →</a>
+          <a class="btn btn-secondary" href="Day3/README.md">Lihat README</a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <strong>Catatan struktur repo:</strong> materi direncanakan dikelola dalam satu repository dengan pemisahan branch per Day (<code>day-1</code>, <code>day-2</code>, dst.). Lihat <a href="README.md" style="color:var(--accent);">README root</a> untuk konvensi lengkap.
+    </footer>
+  </main>
+</body>
+</html>
