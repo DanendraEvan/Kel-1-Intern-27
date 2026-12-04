@@ -1,0 +1,2 @@
+# Letakkan model YOLO (.pt atau folder OpenVINO hasil export Day 4) di folder ini,
+# misalnya models/best.pt atau models/best_openvino_model/
